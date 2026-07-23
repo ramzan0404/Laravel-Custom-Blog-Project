@@ -1,73 +1,166 @@
-@extends('layouts.app')
+<!DOCTYPE html>
 
-@section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Login') }}</div>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
-                <div class="card-body">
-                    <form method="POST" action="{{ route('login') }}">
-                        @csrf
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-                        <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
+    ```
+    <title>Login - Purple Admin</title>
 
-                            <div class="col-md-6">
-                                <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
+    <!-- plugins:css -->
+    <link rel="stylesheet" href="{{ asset('assets/auth/vendors/mdi/css/materialdesignicons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/auth/vendors/ti-icons/css/themify-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/auth/vendors/css/vendor.bundle.base.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/auth/vendors/font-awesome/css/font-awesome.min.css') }}">
+    <!-- endinject -->
 
-                                @error('email')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
+    <!-- Layout styles -->
+    <link rel="stylesheet" href="{{ asset('assets/auth/css/style.css') }}">
 
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{ asset('assets/auth/images/favicon.png') }}">
+    ```
 
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
+</head>
 
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
+<body>
 
-                        <div class="row mb-3">
-                            <div class="col-md-6 offset-md-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+    ```
+    <div class="container-scroller">
 
-                                    <label class="form-check-label" for="remember">
-                                        {{ __('Remember Me') }}
-                                    </label>
+        <div class="container-fluid page-body-wrapper full-page-wrapper">
+
+            <div class="content-wrapper d-flex align-items-center auth">
+
+                <div class="row flex-grow">
+
+                    <div class="col-lg-4 mx-auto">
+
+                        <div class="auth-form-light text-left p-5">
+                        
+                            <h1 class="text-center text-primary" >Welcome to Ultimate Blogs Login</h1>
+                            <h4>Hello! Let's get started</h4>
+                            <h6 class="font-weight-light">Sign in to continue.</h6>
+
+                            <form class="pt-3" method="POST" action="{{ route('login') }}">
+
+                                @csrf
+
+                                <!-- Email -->
+                                <div class="form-group">
+
+                                    <input type="email" name="email" id="email" value="{{ old('email') }}"
+                                        class="form-control form-control-lg @error('email') is-invalid @enderror"
+                                        placeholder="Email Address" required autocomplete="email" autofocus>
+
+                                    @error('email')
+                                        <span class="text-danger small">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+
                                 </div>
-                            </div>
-                        </div>
 
-                        <div class="row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Login') }}
-                                </button>
+                                <!-- Password -->
+                                <div class="form-group">
 
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
+                                    <input type="password" name="password" id="password"
+                                        class="form-control form-control-lg @error('password') is-invalid @enderror"
+                                        placeholder="Password" required autocomplete="current-password">
+
+                                    @error('password')
+                                        <span class="text-danger small">
+                                            <strong>{{ $message }}</strong>
+                                        </span>
+                                    @enderror
+
+                                </div>
+
+                                <!-- Sign In Button -->
+                                <div class="mt-3 d-grid gap-2">
+
+                                    <button type="submit"
+                                        class="btn btn-block btn-gradient-primary btn-lg font-weight-medium auth-form-btn">
+                                        SIGN IN
+                                    </button>
+
+                                </div>
+
+                                <!-- Remember Me & Forgot Password -->
+                                <div class="my-2 d-flex justify-content-between align-items-center">
+
+                                    <div class="form-check">
+
+                                        <label class="form-check-label text-muted">
+
+                                            <input type="checkbox" name="remember" id="remember"
+                                                class="form-check-input" {{ old('remember') ? 'checked' : '' }}>
+
+                                            Keep me signed in
+
+                                        </label>
+
+                                    </div>
+
+                                    @if (Route::has('password.request'))
+                                        <a href="{{ route('password.request') }}" class="auth-link text-primary">
+                                            Forgot password?
+                                        </a>
+                                    @endif
+
+                                </div>
+
+                                <!-- Facebook Button -->
+                                <div class="mb-2 d-grid gap-2">
+
+                                    <button type="button" class="btn btn-block btn-facebook auth-form-btn">
+                                        <i class="mdi mdi-facebook me-2"></i>
+                                        Connect using Facebook
+                                    </button>
+
+                                </div>
+
+                                <!-- Register Link -->
+                                @if (Route::has('register'))
+                                    <div class="text-center mt-4 font-weight-light">
+
+                                        Don't have an account?
+
+                                        <a href="{{ route('register') }}" class="text-primary">
+                                            Create
+                                        </a>
+
+                                    </div>
                                 @endif
-                            </div>
+
+                            </form>
+
                         </div>
-                    </form>
+
+                    </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
-</div>
-@endsection
+
+    <!-- plugins:js -->
+    <script src="{{ asset('assets/auth/vendors/js/vendor.bundle.base.js') }}"></script>
+
+    <!-- inject:js -->
+    <script src="{{ asset('assets/auth/js/off-canvas.js') }}"></script>
+    <script src="{{ asset('assets/auth/js/misc.js') }}"></script>
+    <script src="{{ asset('assets/auth/js/settings.js') }}"></script>
+    <script src="{{ asset('assets/auth/js/todolist.js') }}"></script>
+    <script src="{{ asset('assets/auth/js/jquery.cookie.js') }}"></script>
+    ```
+
+</body>
+
+</html>
